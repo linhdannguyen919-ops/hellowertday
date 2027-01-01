@@ -99,16 +99,30 @@ main {
 /* =========================================================
    4. TRANG 1: AVATAR NHỎ XINH NẰM CẠNH GIỚI THIỆU + ĐIỀU KHOẢN
    ========================================================= */
+/* Trang 1 rộng hơn các trang còn lại */
+main:has(#page-0.active) {
+  max-width: 1343px;
+  padding-left: 50px;
+  padding-right: 55px;
+}
+
 #page-0.active {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 24px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 360fr) minmax(0, 845fr); /* Tỉ lệ avatar : giới thiệu */
+  gap: 24px 33px;
+}
+
+#page-0 h1,
+.tos-box {
+  grid-column: 1 / -1;   /* Chiếm trọn chiều ngang */
 }
 
 #page-0 h1 {
   width: 100%;
-  margin: 8px 0 4px;
+  max-width: 940px;
+  justify-self: center;
+  translate: 2px;        /* Bù phần lề trái/phải lệch nhau để chữ nằm giữa trang */
+  margin: -6px 0 -10px;
   text-align: center;
   font-size: clamp(24px, 4vw, 38px);
   color: #7c2d50;
@@ -125,11 +139,12 @@ main {
   gap: 28px;
 }
 
-/* Khung avatar nhỏ kiểu Polaroid dễ thương */
+/* Khung avatar kiểu Polaroid dễ thương */
 .avatar-box {
-  flex: 0 0 240px;       /* Muốn to/nhỏ hơn thì đổi số 240px */
+  align-self: center;
   background: #ffffff;
-  padding: 10px;
+  margin-left: 14px;     /* Thụt vào so với khung điều khoản */
+  padding: 13px 15px 16px 13px;
   border-radius: 24px;
   border: 2px solid #f1bfd4;
   box-shadow: 0 14px 28px -14px rgba(143, 53, 92, 0.3);
@@ -137,15 +152,14 @@ main {
 
 .avatar-box img {
   width: 100%;
-  aspect-ratio: 1 / 1;   /* Vuông vắn gọn gàng */
+  aspect-ratio: 314 / 294; /* Gần vuông, vừa khít khung */
   object-fit: cover;     /* Không bị méo ảnh */
   border-radius: 16px;
 }
 
 /* Khung giới thiệu nằm ngay bên cạnh avatar */
 .intro-box {
-  flex: 1;
-  min-width: 260px;
+  margin-right: 19px;    /* Thụt vào so với khung điều khoản */
   background: rgba(255, 251, 253, 0.92);
   padding: 22px 26px;
   border-radius: 24px;
@@ -162,9 +176,8 @@ main {
 
 /* Khung điều khoản sử dụng nằm full chiều ngang bên dưới */
 .tos-box {
-  width: 100%;
   background: rgba(255, 251, 253, 0.92);
-  padding: 22px 26px;
+  padding: 22px 26px 20px;
   border-radius: 24px;
   border: 2px dashed #e8a4c1;
   box-shadow: 0 14px 28px -14px rgba(143, 53, 92, 0.2);
@@ -255,10 +268,39 @@ main {
 /* =========================================================
    7. TỰ ĐẸP KHI MỞ TRÊN ĐIỆN THOẠI
    ========================================================= */
+@media (max-width: 1024px) {
+  main:has(#page-0.active) {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  #page-0 h1 {
+    translate: none;
+  }
+}
+
 @media (max-width: 768px) {
+  #page-0.active {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 24px 28px;
+  }
+
+  #page-0 h1 {
+    margin: 8px 0 4px;
+  }
+
   .avatar-box {
-    flex: 0 0 210px;
-    margin: 0 auto;
+    margin-left: 0;
+    padding: 10px;
+  }
+
+  .avatar-box img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .intro-box {
+    align-self: center;
+    margin-right: 0;
   }
 
   .gallery {
@@ -270,6 +312,19 @@ main {
     height: 190px;
   }
 }
+
+/* Màn hình hẹp: avatar nằm trên, giới thiệu nằm dưới */
+@media (max-width: 537px) {
+  #page-0.active {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .avatar-box {
+    width: 210px;
+    justify-self: center;
+  }
+}
+
 /* =========================================================
    9. CHẤM BI TRẮNG DI CHUYỂN + CÁNH HOA ANH ĐÀO RƠI
    ========================================================= */
