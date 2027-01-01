@@ -1,0 +1,414 @@
+/* =========================================================
+   1. CÀI ĐẶT CHUNG & NỀN HỒNG PHẤN CHẤM BI TRẮNG KAWAII
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden; /* Xóa thanh kéo ngang */
+  font-family: 'Quicksand', 'Segoe UI', sans-serif;
+  background-color: #ffdeeb;
+  background-image:
+    radial-gradient(#ffffff 6px, transparent 6.5px),
+    radial-gradient(#ffffff 5px, transparent 5.5px);
+  background-size: 64px 64px;
+  background-position: 0 0, 32px 32px;
+  color: #5c3244;
+  line-height: 1.65;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================================================
+   2. THANH MENU NÚT BẤM TRÊN CÙNG
+   ========================================================= */
+header {
+  padding: 20px 16px 8px;
+  display: flex;
+  justify-content: center;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px;
+  background: rgba(255, 251, 253, 0.9);
+  border: 2px solid #f1bfd4;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px -10px rgba(143, 53, 92, 0.25);
+}
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #7c2d50;
+  background: #fff4f8;
+  border: 1.5px solid #f1bfd4;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+button:hover {
+  background: #e4749f;
+  border-color: #e4749f;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   3. KHUNG NỘI DUNG 5 TRANG (HẾT BỊ TỤT XUỐNG TRANG 2!)
+   ========================================================= */
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 20px 60px;
+}
+
+.page {
+  display: none; /* Ẩn hẳn trang chưa chọn để không chiếm chỗ trống */
+}
+
+.page.active {
+  display: block;
+  animation: glideRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hiệu ứng lướt mượt từ trái sang phải mỗi lần đổi trang */
+@keyframes glideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================================
+   4. TRANG 1: AVATAR NHỎ XINH NẰM CẠNH GIỚI THIỆU + ĐIỀU KHOẢN
+   ========================================================= */
+#page-0.active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 28px;
+}
+
+#page-0 h1 {
+  width: 100%;
+  margin: 8px 0 4px;
+  text-align: center;
+  font-size: clamp(24px, 4vw, 38px);
+  color: #7c2d50;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Nếu bạn có bọc thêm <div class="hero"> thì cũng chạy đẹp luôn */
+.hero {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Khung avatar nhỏ kiểu Polaroid dễ thương */
+.avatar-box {
+  flex: 0 0 240px;       /* Muốn to/nhỏ hơn thì đổi số 240px */
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 24px;
+  border: 2px solid #f1bfd4;
+  box-shadow: 0 14px 28px -14px rgba(143, 53, 92, 0.3);
+}
+
+.avatar-box img {
+  width: 100%;
+  aspect-ratio: 1 / 1;   /* Vuông vắn gọn gàng */
+  object-fit: cover;     /* Không bị méo ảnh */
+  border-radius: 16px;
+}
+
+/* Khung giới thiệu nằm ngay bên cạnh avatar */
+.intro-box {
+  flex: 1;
+  min-width: 260px;
+  background: rgba(255, 251, 253, 0.92);
+  padding: 22px 26px;
+  border-radius: 24px;
+  border: 2px solid #f1bfd4;
+  box-shadow: 0 14px 28px -14px rgba(143, 53, 92, 0.22);
+}
+
+.intro-box h2,
+.tos-box h2 {
+  margin: 0 0 10px;
+  color: #7c2d50;
+  font-style: italic;
+}
+
+/* Khung điều khoản sử dụng nằm full chiều ngang bên dưới */
+.tos-box {
+  width: 100%;
+  background: rgba(255, 251, 253, 0.92);
+  padding: 22px 26px;
+  border-radius: 24px;
+  border: 2px dashed #e8a4c1;
+  box-shadow: 0 14px 28px -14px rgba(143, 53, 92, 0.2);
+}
+
+.tos-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.tos-list li {
+  margin-bottom: 6px;
+}
+
+/* =========================================================
+   5. TRANG 2, 3, 4: TIÊU ĐỀ IN HOA NGHIÊNG, GIÁ & TRANH MẪU
+   ========================================================= */
+.title-cat {
+  margin: 12px 0 10px;
+  text-align: center;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #7c2d50;
+  font-size: clamp(28px, 5vw, 44px);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+.price {
+  width: fit-content;
+  margin: 0 auto 16px;
+  padding: 8px 22px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #8f355c;
+  background: #fffafd;
+  border: 2px solid #f1bfd4;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px -10px rgba(143, 53, 92, 0.25);
+}
+
+.desc {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  padding: 16px 22px;
+  text-align: center;
+  background: rgba(255, 251, 253, 0.9);
+  border: 1.5px solid #f1bfd4;
+  border-radius: 20px;
+}
+
+/* Khung trưng bày chia 3 cột đều nhau */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 260px;         /* Chiều cao tranh đều nhau (muốn nhỏ hơn đổi thành 200px) */
+  object-fit: cover;     /* Cắt gọn đẹp, không méo hình */
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 18px;
+  border: 2px solid #f1bfd4;
+  box-shadow: 0 12px 24px -12px rgba(143, 53, 92, 0.25);
+  transition: transform 0.25s ease;
+}
+
+.gallery img:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================================================
+   6. TRANG 5: LỜI KẾT
+   ========================================================= */
+#page-4.active {
+  max-width: 680px;
+  margin: 30px auto 0;
+  padding: 36px 26px;
+  text-align: center;
+  background: rgba(255, 251, 253, 0.92);
+  border: 2px solid #f1bfd4;
+  border-radius: 28px;
+  box-shadow: 0 18px 36px -16px rgba(143, 53, 92, 0.25);
+}
+
+/* =========================================================
+   7. TỰ ĐẸP KHI MỞ TRÊN ĐIỆN THOẠI
+   ========================================================= */
+@media (max-width: 768px) {
+  .avatar-box {
+    flex: 0 0 210px;
+    margin: 0 auto;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .gallery img {
+    height: 190px;
+  }
+}
+/* =========================================================
+   9. CHẤM BI TRẮNG DI CHUYỂN + CÁNH HOA ANH ĐÀO RƠI
+   ========================================================= */
+body {
+  animation: polkaDrift 12s linear infinite; /* Chậm hơn thì đổi 12s -> 18s */
+}
+
+@keyframes polkaDrift {
+  from {
+    background-position: 0 0, 32px 32px;
+  }
+  to {
+    background-position: 64px 64px, 96px 96px;
+  }
+}
+
+/* Giữ màu hồng nổi cho nút trang đang xem */
+nav button.active {
+  background: #e4749f;
+  border-color: #e4749f;
+  color: #ffffff;
+}
+
+/* Lớp cánh hoa anh đào rơi (không chắn thao tác bấm) */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, #ffffff 0%, #ffc2da 100%);
+  opacity: 0.72;
+  box-shadow: 0 2px 6px rgba(228, 116, 159, 0.2);
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.78;
+  }
+  90% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 80px), 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+.gallery img {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(74, 28, 49, 0.65);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lightbox-box {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  background: #fffafd;
+  padding: 12px;
+  border-radius: 24px;
+  border: 2px solid #f1bfd4;
+  box-shadow: 0 24px 60px -16px rgba(52, 16, 32, 0.5);
+  transform: scale(0.7) translateY(20px);
+  opacity: 0;
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.25s ease;
+}
+
+.lightbox.open .lightbox-box {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.lightbox-img {
+  max-width: min(820px, 84vw);
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.lightbox-caption {
+  margin: 8px 0 2px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #7c2d50;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: #e4749f;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(143, 53, 92, 0.35);
+}
+
+.lightbox-close:hover {
+  background: #c85380;
+  transform: scale(1.1) rotate(90deg);
+}
